@@ -109,7 +109,7 @@ func TestLiveRun(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html")
 		if r.Header.Get("X-Lighthouse-Test") != "custom-header" || !strings.Contains(r.UserAgent(), "Spatie-Go") {
-			http.Error(w, "missing configured headers", 403)
+			http.Error(w, "missing configured headers", http.StatusForbidden)
 			return
 		}
 		_, _ = w.Write([]byte(`<!doctype html><html lang="en"><head><title>Spatie Go Lighthouse</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A local integration test"></head><body><main><h1>Spatie Go Lighthouse</h1></main></body></html>`))

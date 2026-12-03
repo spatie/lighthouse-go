@@ -63,7 +63,7 @@ All documentation is available [on our documentation site](https://spatie.be/doc
 go test -race ./...
 ```
 
-The suite includes the PHP package's saved report and optional real-browser tests. See [testing](docs/testing.md) to run Lighthouse locally. CI tests Linux, macOS and Windows, plus real Lighthouse 13 and Lighthouse 11 budget audits on Linux.
+The suite includes the PHP package's saved report and optional real-browser tests. Run `go vet ./...` and `staticcheck ./...` for static checks. See [testing](docs/testing.md) for tool installation and running Lighthouse locally. CI tests Linux, macOS and Windows, plus real Lighthouse 13 and Lighthouse 11 budget audits on Linux.
 
 ## Changelog
 

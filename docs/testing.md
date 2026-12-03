@@ -5,6 +5,13 @@ weight: 90
 
 Run `go test -race ./...` to execute the tests and examples. Run `go vet ./...` for static checks and `go mod tidy -diff` to check dependency metadata. Format code with `gofmt -w .`.
 
+For additional static checks, install Staticcheck and run it from the module root:
+
+```sh
+go install honnef.co/go/tools/cmd/staticcheck@v0.8.2
+staticcheck ./...
+```
+
 The default suite needs no browser or Node installation. It checks saved PHP reports, zero/null scores, metrics, error handling, option composition and report restoration.
 
 For real integration tests, install Lighthouse and chrome-launcher, then set the dependency directory.
