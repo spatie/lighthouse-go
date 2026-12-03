@@ -12,7 +12,7 @@ You can learn more in [Use Lighthouse for performance budgets at web.dev](https:
 You can pass your performance budget as a list of JSON objects to `Budgets`.
 
 ```go
-run, err := lighthouse.New("https://example.com",
+result, err := lighthouse.Run(ctx, "https://example.com",
     lighthouse.Budgets([]map[string]any{{
         "timings": []any{
             map[string]any{"metric": "interactive", "budget": 5000},
@@ -22,6 +22,10 @@ run, err := lighthouse.New("https://example.com",
         },
     }}),
 )
+if err != nil {
+    return err
+}
+fmt.Println(result.BudgetResults())
 ```
 
 In the [HTML report](saving-an-html-report.md), you can see the results of your budget. The screenshot below comes from the PHP documentation.

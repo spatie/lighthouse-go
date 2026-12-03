@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.1
+
+- Add `Run(ctx, url, options...)` to validate configuration and run an audit in one call.
+- Keep `New` for reusable configurations and simplify the documentation examples.
+
 ## v0.1.0
 
 - Port Lighthouse's run configuration, scores, audits, performance metrics, saved reports, HTML export and legacy budgets to Go.

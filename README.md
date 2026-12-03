@@ -19,7 +19,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 Requires Go 1.27+, Node.js 22.19+ and Chrome or Chromium.
 
 ```sh
-go get github.com/spatie/lighthouse-go@v0.1.0
+go get github.com/spatie/lighthouse-go@v0.1.1
 npm install lighthouse@13 chrome-launcher@1
 ```
 
@@ -35,21 +35,15 @@ import (
     "github.com/spatie/lighthouse-go"
 )
 
-func main() {
-    run, err := lighthouse.New("https://example.com",
+func audit(ctx context.Context) error {
+    result, err := lighthouse.Run(ctx, "https://example.com",
         lighthouse.Categories(lighthouse.Performance, lighthouse.Accessibility),
     )
     if err != nil {
-        log.Fatal(err)
-    }
-    result, err := run.Run(context.Background())
-    if err != nil {
-        log.Fatal(err)
+        return err
     }
     log.Println(result.Scores())
-    if err := result.SaveHTML("report.html"); err != nil {
-        log.Fatal(err)
-    }
+    return result.SaveHTML("report.html")
 }
 ```
 

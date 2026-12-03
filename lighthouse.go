@@ -114,6 +114,16 @@ func New(address string, options ...Option) (*Lighthouse, error) {
 	return &Lighthouse{url: address, config: c}, nil
 }
 
+// Run validates the URL and options, then executes Lighthouse.
+// Use New to reuse a configuration for multiple runs.
+func Run(ctx context.Context, address string, options ...Option) (*Result, error) {
+	run, err := New(address, options...)
+	if err != nil {
+		return nil, err
+	}
+	return run.Run(ctx)
+}
+
 func settings(c *Config) (map[string]any, error) {
 	if c.Lighthouse == nil {
 		return nil, errors.New("lighthouse: configuration must be an object")

@@ -6,15 +6,17 @@ weight: 1
 With the package installed, this is how you can run Lighthouse.
 
 ```go
-run, err := lighthouse.New("https://example.com")
-if err != nil {
-    return err
-}
-result, err := run.Run(ctx)
-if err != nil {
-    return err
+func audit(ctx context.Context) error {
+    result, err := lighthouse.Run(ctx, "https://example.com")
+    if err != nil {
+        return err
+    }
+    fmt.Println(result.Scores())
+    return nil
 }
 ```
+
+Import `context`, `fmt` and `github.com/spatie/lighthouse-go`. `Run` validates the URL and options, runs Lighthouse and returns either the result or an error.
 
 You can use `result.Scores()` to get scores of the four categories Lighthouse runs audits for. It returns a `map[lighthouse.Category]int` with percentages, such as performance 100, accessibility 92, best-practices 100 and SEO 91. Scores depend on the page, browser and machine.
 

@@ -16,6 +16,29 @@ import (
 	"github.com/spatie/lighthouse-go"
 )
 
+func TestRun(t *testing.T) {
+	optionErr := errors.New("application option failed")
+	result, err := lighthouse.Run(context.Background(), "https://example.com", func(*lighthouse.Config) error {
+		return optionErr
+	})
+	if result != nil || !errors.Is(err, optionErr) {
+		t.Fatalf("option error = %v, %v", result, err)
+	}
+	if result, err := lighthouse.Run(context.Background(), "invalid"); result != nil || err == nil {
+		t.Fatalf("invalid URL = %v, %v", result, err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if result, err := lighthouse.Run(ctx, "https://example.com"); result != nil || !errors.Is(err, context.Canceled) {
+		t.Fatalf("cancellation = %v, %v", result, err)
+	}
+	_, err = lighthouse.Run(context.Background(), "https://example.com", lighthouse.NodeBinary("spatie-node-does-not-exist"))
+	var process *lighthouse.ProcessError
+	if !errors.As(err, &process) {
+		t.Fatalf("process error = %v", err)
+	}
+}
+
 func TestInvalidConfiguration(t *testing.T) {
 	for _, address := range []string{"invalid", "file:///etc/passwd", "https://", "ftp://example.com"} {
 		if _, err := lighthouse.New(address); err == nil {
@@ -146,6 +169,17 @@ func TestLiveRun(t *testing.T) {
 		t.Fatal("application option was not applied")
 	}
 	t.Logf("Lighthouse %s, document-title score %v, HTML %d bytes", r.LighthouseVersion(), audit["score"], len(r.HTML()))
+
+	t.Run("one-call audit", func(t *testing.T) {
+		result, err := lighthouse.Run(context.Background(), server.URL, options...)
+		if err != nil {
+			t.Fatal(err)
+		}
+		audit, err := result.Audit("document-title")
+		if err != nil || audit["score"] != float64(1) || result.ConfigSettings("locale") != "en-GB" || result.HTML() == "" {
+			t.Fatalf("one-call result = %v, %v", audit, err)
+		}
+	})
 
 	if strings.HasPrefix(r.LighthouseVersion(), "11.") {
 		t.Run("legacy budgets", func(t *testing.T) {

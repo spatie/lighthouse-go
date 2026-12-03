@@ -6,12 +6,12 @@ weight: 4
 Lighthouse can generate a nicely formatted HTML report with the scores and results of all audits.
 
 ```go
-result, err := run.Run(ctx)
-if err != nil {
-    return err
-}
-if err := result.SaveHTML("report.html"); err != nil {
-    return err
+func saveReport(ctx context.Context) error {
+    result, err := lighthouse.Run(ctx, "https://example.com")
+    if err != nil {
+        return err
+    }
+    return result.SaveHTML("report.html")
 }
 ```
 

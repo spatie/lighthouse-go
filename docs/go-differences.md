@@ -5,7 +5,7 @@ weight: 80
 
 The PHP implementation is the behavior reference. The Rust port supplied lessons about current Lighthouse versions and process errors. The Go port keeps every PHP run setting and report operation, with these deliberate differences.
 
-- `New(url, options...)` and `Run(ctx)` replace the mutable fluent builder. Fallible operations return errors. Durations replace integer seconds and milliseconds.
+- `Run(ctx, url, options...)` validates configuration and runs the audit in one call. Use `New(url, options...)` followed by its `Run(ctx)` method to reuse a configuration. Fallible operations return errors. Durations replace integer seconds and milliseconds.
 - Full Lighthouse and Chrome maps remain replaceable. Application-specific options use `func(*Config) error`. The PHP package has no models, jobs or profile classes requiring additional extension contracts.
 - URLs must use HTTP or HTTPS. This does not protect against SSRF or access to private networks.
 - Scores retain true zero values instead of PHP's accidental filtering. They truncate percentages like PHP, unlike Rust's rounding.

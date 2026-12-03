@@ -8,35 +8,42 @@ weight: 1
 This package makes it easy to run Lighthouse using Go. Here's how to get the scores of the four categories of audits that current Lighthouse offers.
 
 ```go
-run, err := lighthouse.New("https://example.com")
-if err != nil {
-    return err
+func audit(ctx context.Context) error {
+    result, err := lighthouse.Run(ctx, "https://example.com")
+    if err != nil {
+        return err
+    }
+    fmt.Println(result.Scores())
+    return nil
 }
-result, err := run.Run(ctx)
-if err != nil {
-    return err
-}
-scores := result.Scores()
 // Example: map[accessibility:92 best-practices:100 performance:100 seo:91]
 ```
 
-Import `github.com/spatie/lighthouse-go` as `lighthouse`. Examples inside a function use a `context.Context` named `ctx` and return errors to the caller.
+Import `context`, `fmt` and `github.com/spatie/lighthouse-go`. Examples return errors to the caller.
 
 It's easy to configure various options.
 
 ```go
-run, err := lighthouse.New("https://example.com",
+result, err := lighthouse.Run(ctx, "https://example.com",
     lighthouse.UserAgent("My user agent"),
     lighthouse.Headers(map[string]string{"MyExtraHeader": "HeaderValue"}),
     lighthouse.Categories(lighthouse.Performance, lighthouse.Accessibility),
     lighthouse.ThrottleCPU(true, 4),
 )
+if err != nil {
+    return err
+}
+fmt.Println(result.Scores())
 ```
 
 Here's how you can get the results of an audit.
 
 ```go
 audit, err := result.Audit("first-contentful-paint")
+if err != nil {
+    return err
+}
+fmt.Println(audit)
 // Includes id, title, score, numericValue, numericUnit and displayValue.
 ```
 
