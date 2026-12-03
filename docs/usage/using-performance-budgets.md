@@ -26,6 +26,6 @@ run, err := lighthouse.New("https://example.com",
 
 In the [HTML report](saving-an-html-report.md), you can see the results of your budget. The screenshot below comes from the PHP documentation.
 
-![Lighthouse budget report](../images/budget.jpg)
+![Lighthouse budget report](/docs/lighthouse-go/v1/images/budget.jpg)
 
 Get the budget results by calling `result.BudgetResults()`. The map contains audits whose identifiers end with `-budget`, typically `performance-budget` and `timing-budget`. Each audit retains its full JSON fields, including `details`, `headings` and `items`. It is empty when there are no budget audits.

@@ -17,7 +17,7 @@ if err := result.SaveHTML("report.html"); err != nil {
 
 This is how that report looks in the browser. The screenshot is from the original PHP documentation, and current Lighthouse versions may look different.
 
-![Lighthouse HTML report](../images/report.jpg)
+![Lighthouse HTML report](/docs/lighthouse-go/v1/images/report.jpg)
 
 To get the HTML without saving it to a file, call `result.HTML()`.
 
