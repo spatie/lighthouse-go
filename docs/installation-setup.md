@@ -17,6 +17,4 @@ npm install lighthouse@13 chrome-launcher@1
 
 Chrome or Chromium should also be available on the server. Set `CHROME_PATH` to its executable when chrome-launcher cannot find it, or pass `chromePath` in `WithChromeOptions`.
 
-Node resolves packages from the process working directory by default. Use `lighthouse.WorkingDirectory("/path/to/app")` when running your Go binary from elsewhere. Installing this Go module does not install Node dependencies or Chrome. Global npm packages are not automatically resolved.
-
-Chrome sandboxing stays enabled. If an isolated CI container requires `--no-sandbox`, add it explicitly through `WithChromeOptions`. Do not disable sandboxing for untrusted pages on a shared host.
+Install the Node dependencies in your application's working directory. Use `lighthouse.WorkingDirectory("/path/to/app")` if you run your Go binary from elsewhere.

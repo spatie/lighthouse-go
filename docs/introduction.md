@@ -48,5 +48,3 @@ fmt.Println(audit)
 ```
 
 You can also write a full HTML report to disk with `result.SaveHTML("report.html")`.
-
-Start with [requirements](requirements.md) and [installation and setup](installation-setup.md), then [generate your first report](usage/generating-your-first-report.md). The [Go differences](go-differences.md) page describes deliberate differences from PHP and upstream version constraints.

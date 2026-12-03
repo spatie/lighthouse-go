@@ -4,7 +4,9 @@
 [![Tests](https://img.shields.io/github/actions/workflow/status/spatie/lighthouse-go/ci.yml?branch=main&style=flat-square)](https://github.com/spatie/lighthouse-go/actions/workflows/ci.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/spatie/lighthouse-go.svg)](https://pkg.go.dev/github.com/spatie/lighthouse-go)
 
-[Google Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) audits the performance, accessibility, best practices and SEO of web pages. This package lets you run it from Go, read scores and audit results, and save HTML reports.
+[Google Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) is an open-source, automated tool for improving the quality of web pages. It has audits for performance, accessibility, best practices, SEO and more.
+
+This package makes it easy to run Lighthouse using Go.
 
 ## Support us
 

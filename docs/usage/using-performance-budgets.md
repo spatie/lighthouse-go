@@ -32,4 +32,4 @@ In the [HTML report](saving-an-html-report.md), you can see the results of your 
 
 ![Lighthouse budget report](/docs/lighthouse-go/v1/images/budget.jpg)
 
-Get the budget results by calling `result.BudgetResults()`. The map contains audits whose identifiers end with `-budget`, typically `performance-budget` and `timing-budget`. Each audit retains its full JSON fields, including `details`, `headings` and `items`. It is empty when there are no budget audits.
+You can get a map with the results of the budget by calling `result.BudgetResults()`. It contains the `performance-budget` and `timing-budget` audits when available, including their details and items.

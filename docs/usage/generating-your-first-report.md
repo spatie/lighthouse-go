@@ -16,9 +16,9 @@ func audit(ctx context.Context) error {
 }
 ```
 
-Import `context`, `fmt` and `github.com/spatie/lighthouse-go`. `Run` validates the URL and options, runs Lighthouse and returns either the result or an error.
+Import `context`, `fmt` and `github.com/spatie/lighthouse-go`.
 
-You can use `result.Scores()` to get scores of the four categories Lighthouse runs audits for. It returns a `map[lighthouse.Category]int` with percentages, such as performance 100, accessibility 92, best-practices 100 and SEO 91. Scores depend on the page, browser and machine.
+You can use `Scores` to get scores of the four categories Lighthouse runs audits for. It returns a map of integer percentages, such as performance 100, accessibility 92, best-practices 100 and SEO 91.
 
 Here's how you can get the results of an audit.
 
@@ -30,4 +30,4 @@ if err != nil {
 fmt.Println(audit["numericValue"], audit["displayValue"])
 ```
 
-To get the results of all audits, call `result.Audits()`. Use `result.AuditNames()` for their sorted identifiers.
+To get the results of all audits, call `result.Audits()`.
